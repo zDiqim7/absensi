@@ -1,0 +1,547 @@
+/* =========================================================
+   Absensi - design system
+   Aturan: tanpa gradient, satu warna aksen, radius 6px,
+   kontrol 40px, maksimal dua tingkat shadow, hijau hanya
+   untuk absensi berhasil, merah untuk terlambat/error.
+   ========================================================= */
+
+:root {
+  --bg: #f4f5f6;
+  --surface: #ffffff;
+  --text: #1b1f24;
+  --muted: #667085;
+  --border: #d8dce1;
+  --border-strong: #b9bfc7;
+
+  --accent: #1d4ed8;
+  --accent-strong: #1e40af;
+  --accent-soft: #e8edfb;
+
+  --green: #157347;
+  --green-soft: #d9f2e4;
+  --red: #b02a37;
+  --red-soft: #fbdde0;
+  --yellow: #8a6100;
+  --yellow-soft: #fdf0cd;
+
+  --radius: 6px;
+  --control: 40px;
+  --shadow-1: 0 1px 2px rgba(27, 31, 36, 0.06);
+  --shadow-2: 0 8px 24px rgba(27, 31, 36, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+.hidden { display: none !important; }
+
+html { font-size: 16px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.3; }
+h1 { font-size: 1.375rem; }
+h2 { font-size: 1.125rem; }
+
+/* ---------- Layout admin ---------- */
+
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.sidebar-brand {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-brand strong { display: block; font-size: 1.0625rem; }
+.sidebar-brand span { color: var(--muted); font-size: 0.8125rem; }
+
+.sidebar-nav { padding: 12px 10px; display: grid; gap: 2px; }
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 0.9375rem;
+}
+
+.sidebar-nav a:hover { background: var(--bg); text-decoration: none; }
+.sidebar-nav a.active { background: var(--accent-soft); color: var(--accent-strong); }
+.sidebar-nav a svg { width: 18px; height: 18px; }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+
+.sidebar-footer .user { color: var(--muted); display: block; }
+
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+.content { padding: 24px 28px 48px; max-width: 1200px; width: 100%; }
+
+/* ---------- Page header & toolbar ---------- */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.page-header p { margin: 2px 0 0; color: var(--muted); font-size: 0.9375rem; }
+
+.page-header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--control);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn svg { width: 16px; height: 16px; }
+.btn:hover { text-decoration: none; }
+
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--accent-strong); }
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+.btn-outline:hover { background: var(--bg); }
+
+.btn-danger { background: var(--red); color: #fff; }
+.btn-danger:hover { background: #8f222d; }
+
+.btn-ghost { background: transparent; color: var(--accent); }
+.btn-ghost:hover { background: var(--accent-soft); }
+
+.btn-sm { height: 32px; padding: 0 12px; font-size: 0.875rem; }
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: var(--radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+.btn-icon:hover { background: var(--bg); }
+.btn-icon svg { width: 15px; height: 15px; }
+.btn-icon.danger:hover { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+
+/* ---------- Forms ---------- */
+
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 6px; }
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="date"],
+.field input[type="file"],
+.field select,
+.field textarea {
+  width: 100%;
+  height: var(--control);
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.field textarea { height: auto; padding: 10px 12px; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+  border-color: var(--accent);
+}
+
+.field .hint { color: var(--muted); font-size: 0.8125rem; margin-top: 4px; }
+.field .error { color: var(--red); font-size: 0.8125rem; margin-top: 4px; }
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--control);
+  font-weight: 500;
+}
+
+.toolbar select, .toolbar input {
+  height: var(--control);
+  padding: 0 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  font: inherit;
+  background: var(--surface);
+}
+
+/* ---------- Table ---------- */
+
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+
+table.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+
+.table th {
+  text-align: left;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: #fafbfc;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr:hover { background: #fafbfc; }
+.table .num { text-align: center; }
+
+.table .photo {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  display: block;
+  background: var(--bg);
+}
+
+.table .actions-cell { text-align: right; white-space: nowrap; }
+.table .actions-cell .btn-icon { margin-left: 6px; }
+
+/* ---------- Badges & alerts ---------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--radius);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.badge svg { width: 13px; height: 13px; }
+.badge-green { background: var(--green-soft); color: var(--green); }
+.badge-red { background: var(--red-soft); color: var(--red); }
+.badge-yellow { background: var(--yellow-soft); color: var(--yellow); }
+.badge-gray { background: #e9ebee; color: #4a5058; }
+
+.alert {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  font-size: 0.9375rem;
+  border: 1px solid transparent;
+}
+.alert svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+.alert-success { background: var(--green-soft); color: var(--green); border-color: #b9e4cd; }
+.alert-error { background: var(--red-soft); color: var(--red); border-color: #f0bcc1; }
+
+/* ---------- Summary cards ---------- */
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.stat .stat-label { color: var(--muted); font-size: 0.875rem; }
+.stat .stat-value { font-size: 1.75rem; font-weight: 700; line-height: 1.2; margin-top: 2px; }
+
+.stat.accent { border-left: 3px solid var(--accent); }
+.stat.green { border-left: 3px solid var(--green); }
+.stat.red { border-left: 3px solid var(--red); }
+.stat.gray { border-left: 3px solid var(--border-strong); }
+
+/* ---------- Panels (dipakai hemat, bukan untuk semua) ---------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.panel > h2 { margin-bottom: 12px; }
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 26px 0 10px;
+}
+
+/* ---------- Empty state ---------- */
+
+.empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+.empty svg { width: 32px; height: 32px; margin-bottom: 8px; }
+.empty strong { display: block; color: var(--text); font-size: 1rem; margin-bottom: 2px; }
+
+/* ---------- Pagination ---------- */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* ---------- Modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(27, 31, 36, 0.45);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 16px 16px;
+  z-index: 50;
+}
+.modal-backdrop.open { display: flex; }
+
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  width: 100%;
+  max-width: 440px;
+  padding: 20px 22px;
+}
+
+.modal h2 { margin-bottom: 4px; }
+.modal .modal-sub { color: var(--muted); font-size: 0.9375rem; margin: 0 0 16px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+
+/* ---------- Login ---------- */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.login-box { width: 100%; max-width: 380px; }
+.login-box h1 { margin-bottom: 2px; }
+.login-box .sub { color: var(--muted); margin: 0 0 22px; }
+.login-box form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+
+/* ---------- Terminal scanner ---------- */
+
+.terminal {
+  position: fixed;
+  inset: 0;
+  background: #e9ecef;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.terminal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  border-bottom: 1px solid #d3d8de;
+}
+
+.terminal-top .school { font-size: 1.25rem; font-weight: 700; }
+.terminal-top .clock { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.terminal-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.terminal-ready { text-align: center; }
+.terminal-ready svg { width: 120px; height: 120px; color: #5c6570; }
+.terminal-ready .instruction {
+  font-size: 3rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  margin: 14px 0 6px;
+}
+.terminal-ready .sub-instruction { font-size: 1.375rem; color: #5c6570; }
+
+.terminal-reading { text-align: center; font-size: 2rem; font-weight: 600; color: #5c6570; }
+
+.terminal-result { display: flex; gap: 36px; align-items: center; max-width: 1200px; width: 100%; justify-content: center; }
+
+.terminal-photo {
+  width: 320px;
+  height: 380px;
+  background: #fff;
+  border: 1px solid #c8ced5;
+  border-radius: var(--radius);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.terminal-photo.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #8a929c;
+}
+.terminal-photo.ph svg { width: 100px; height: 100px; }
+
+.terminal-info { min-width: 0; }
+.terminal-info .name { font-size: 3rem; font-weight: 800; line-height: 1.15; margin: 0 0 6px; }
+.terminal-info .meta { font-size: 1.6rem; color: #3d434b; margin: 0; }
+.terminal-info .meta.detail { font-size: 1.2rem; color: #5c6570; margin-top: 2px; }
+.terminal-info .time { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 14px; }
+
+.terminal-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 14px 26px;
+  border-radius: var(--radius);
+  font-size: 2.25rem;
+  font-weight: 800;
+}
+.terminal-status svg { width: 42px; height: 42px; }
+.terminal-status small { display: block; font-size: 1.125rem; font-weight: 500; }
+
+.status-green { background: var(--green-soft); color: var(--green); }
+.status-red { background: var(--red-soft); color: var(--red); }
+.status-yellow { background: var(--yellow-soft); color: var(--yellow); }
+
+.terminal-error .terminal-status { font-size: 2rem; }
+.terminal-error .name { font-size: 2.5rem; }
+
+/* ---------- Print (kartu pelajar) ---------- */
+
+.card-print { max-width: 640px; margin: 0 auto; }
+
+.card-sheet {
+  width: 320px;
+  border: 2px solid var(--text);
+  border-radius: 10px;
+  padding: 18px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.card-sheet .school { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.card-sheet .card-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
+.card-sheet .qr { margin: 8px auto; }
+.card-sheet .qr svg { display: block; }
+.card-sheet .student-name { font-size: 1.05rem; font-weight: 700; margin-top: 8px; }
+.card-sheet .student-meta { font-size: 0.85rem; color: #3d434b; }
+
+.no-print { margin-bottom: 24px; display: flex; gap: 8px; }
+
+@media print {
+  .no-print { display: none; }
+  body { background: #fff; }
+  .card-print { margin: 0; }
+}
+
+/* ---------- Responsif kecil ---------- */
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .terminal-info .name { font-size: 2.2rem; }
+  .terminal-photo { width: 220px; height: 260px; }
+}

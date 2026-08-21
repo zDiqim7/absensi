@@ -2,15 +2,15 @@
 
 ## Project
 
-Sistem absensi sekolah berbasis kartu QR menggunakan Laravel,
-MySQL, Blade, Tailwind CSS, dan Alpine.js.
+Sistem absensi sekolah berbasis kartu QR menggunakan Laravel fullstack.
 
 Sebelum membuat fitur baru, baca:
 
 - `docs/PRD.md`
 - `docs/ARCHITECTURE.md`
-- `docs/UI_GUIDELINES.md`
+- `docs/UI_GUIDE.md`
 - `docs/MVP.md`
+- `docs/CONTEXT.md`
 
 ## Development rules
 
@@ -24,7 +24,7 @@ Sebelum membuat fitur baru, baca:
 
 ## UI rules
 
-- Ikuti `docs/UI_GUIDELINES.md`.
+- Ikuti `docs/UI_GUIDE.md`.
 - Jangan menggunakan gradient dekoratif.
 - Jangan membuat semua elemen menjadi rounded card.
 - Gunakan warna hijau hanya untuk absensi berhasil.
@@ -39,3 +39,15 @@ Setelah melakukan perubahan:
 2. Jalankan formatter.
 3. Periksa error log Laravel.
 4. Jelaskan file yang diubah dan hasil pengujian.
+
+## Structure database
+
+Skema lengkap ada di `docs/ARCHITECTURE.md` bagian Data model.
+Ringkasan: majors, classes, students, cards, devices,
+attendance_sessions, attendance_records (unique student_id + attendance_date),
+attendance_corrections, users (role admin/petugas).
+
+## Assets
+
+CSS dan JS adalah file statis di `public/css` dan `public/js`.
+Tidak ada build step (tanpa Vite/npm).
