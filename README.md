@@ -17,6 +17,12 @@ Buka `http://localhost:8000` untuk area admin,
 
 Akun seed default: `admin@absensi.test` / `password` (ubah di production).
 
+Halaman terminal menerima scanner USB HID maupun kamera browser. Klik
+**Aktifkan kamera** dan izinkan akses kamera. Untuk membuka kamera dari HP
+melalui jaringan LAN, gunakan HTTPS; browser hanya mengizinkan akses kamera
+pada secure context (localhost atau HTTPS). Script `html5-qrcode` dimuat dari
+unpkg CDN, sehingga terminal memerlukan koneksi internet.
+
 ## Dokumentasi
 
 - `docs/PRD.md` - kebutuhan produk
