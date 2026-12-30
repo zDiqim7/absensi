@@ -464,8 +464,21 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 
 .camera-controls { margin-top: 24px; }
 .camera-controls button { min-height: 40px; padding: 8px 16px; cursor: pointer; }
+.camera-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #5c6570;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.camera-status-dot { width: 10px; height: 10px; border-radius: 50%; background: #8a929c; }
+.camera-status[data-state="requesting"] .camera-status-dot { background: var(--yellow); }
+.camera-status[data-state="active"] .camera-status-dot { background: var(--accent); }
+.camera-status[data-state="error"] .camera-status-dot { background: var(--red); }
 #camera-message { min-height: 24px; margin: 10px 0 0; color: #5c6570; font-size: 1rem; }
-.camera-reader { width: min(100%, 420px); margin: 18px auto 0; }
+.camera-reader { display: block; width: min(100%, 420px); min-height: 280px; margin: 18px auto 0; }
 .camera-reader video { max-height: 280px; object-fit: cover; }
 .camera-reader #camera-reader__dashboard_section_csr button,
 .camera-reader #camera-reader__dashboard_section_swaplink { display: none !important; }
