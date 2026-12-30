@@ -1,0 +1,76 @@
+(function () {
+    'use strict';
+
+    const search = document.getElementById('qr-search');
+    const grid = document.getElementById('qr-grid');
+    const modal = document.getElementById('qr-modal');
+    const modalQr = document.getElementById('modal-qr');
+    const copyStatus = document.getElementById('copy-status');
+
+    if (search && grid) {
+        search.addEventListener('input', function () {
+            const query = search.value.trim().toLowerCase();
+            grid.querySelectorAll('.qr-item').forEach(function (item) {
+                item.classList.toggle('hidden-item', !item.dataset.search.includes(query));
+            });
+        });
+    }
+
+    document.addEventListener('click', function (event) {
+        const focusButton = event.target.closest('[data-focus]');
+        if (focusButton && modal && modalQr) {
+            const template = document.getElementById('qr-svg-' + focusButton.dataset.focus);
+            modalQr.innerHTML = template ? template.innerHTML : '';
+            modal.showModal();
+        }
+
+        const customFocus = event.target.closest('[data-focus-custom]');
+        if (customFocus && modal && modalQr) {
+            modal.showModal();
+        }
+
+        const closeButton = event.target.closest('[data-close-modal]');
+        if (closeButton && modal) {
+            modal.close();
+        }
+
+        const copyButton = event.target.closest('[data-copy]');
+        if (copyButton) {
+            copyIdentifier(copyButton.dataset.copy);
+        }
+    });
+
+    function copyIdentifier(value) {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(value).then(function () {
+                announce('Identifier disalin.');
+            }).catch(function () {
+                fallbackCopy(value);
+            });
+            return;
+        }
+        fallbackCopy(value);
+    }
+
+    function fallbackCopy(value) {
+        const textarea = document.createElement('textarea');
+        textarea.value = value;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        textarea.remove();
+        announce(copied ? 'Identifier disalin.' : 'Copy gagal. Pilih teks identifier secara manual.');
+    }
+
+    function announce(message) {
+        if (copyStatus) {
+            copyStatus.textContent = message;
+            window.setTimeout(function () {
+                copyStatus.textContent = '';
+            }, 2500);
+        }
+    }
+}());

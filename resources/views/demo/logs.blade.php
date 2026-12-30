@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Log Demo Absensi</title>
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/demo-qr.css') }}">
+</head>
+<body>
+<header class="demo-header">
+    <div><h1>Log Absensi Hari Ini</h1><p>{{ $today }} WIB (Asia/Jakarta)</p></div>
+    <nav>
+        <a href="{{ route('terminal') }}">Terminal</a>
+        <a href="{{ route('demo.qr-codes') }}">Demo QR</a>
+    </nav>
+</header>
+<main class="demo-main">
+    @if ($records->isEmpty())
+        <p>Belum ada attendance_records untuk hari ini.</p>
+    @else
+        <div class="log-table-wrap">
+            <table class="log-table">
+                <thead><tr><th>Waktu scan</th><th>Nama siswa</th><th>Card identifier</th><th>Status</th><th>Device</th></tr></thead>
+                <tbody>
+                @foreach ($records as $record)
+                    <tr>
+                        <td>{{ $record->scanned_at->timezone('Asia/Jakarta')->format('H:i:s') }}</td>
+                        <td>{{ $record->student?->name ?? '-' }}</td>
+                        <td><code>{{ $record->card?->card_identifier ?? 'card_id: '.$record->card_id }}</code></td>
+                        <td>{{ $record->status }}</td>
+                        <td>{{ $record->device?->name ?? '-' }}</td>
+                    </tr>
+                @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
+</main>
+</body>
+</html>
