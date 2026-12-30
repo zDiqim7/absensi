@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\AttendanceSession;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Carbon;
 
 class AttendanceSessionService
@@ -14,16 +15,29 @@ class AttendanceSessionService
     public function today(?Carbon $date = null): AttendanceSession
     {
         $date ??= today();
+        $dateKey = $date->toDateString();
 
-        return AttendanceSession::firstOrCreate(
-            ['session_date' => $date->toDateString()],
-            [
+        $session = AttendanceSession::query()
+            ->whereDate('session_date', $dateKey)
+            ->first();
+
+        if ($session !== null) {
+            return $session;
+        }
+
+        try {
+            return AttendanceSession::create([
+                'session_date' => $dateKey,
                 'opens_at' => config('attendance.session.opens_at'),
                 'late_after_at' => config('attendance.session.late_after'),
                 'closes_at' => config('attendance.session.closes_at'),
                 'status' => 'open',
-            ],
-        );
+            ]);
+        } catch (UniqueConstraintViolationException) {
+            return AttendanceSession::query()
+                ->whereDate('session_date', $dateKey)
+                ->firstOrFail();
+        }
     }
 
     public function close(AttendanceSession $session): AttendanceSession

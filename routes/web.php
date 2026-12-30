@@ -6,6 +6,8 @@ use App\Http\Controllers\AttendanceScanController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\CardController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DemoLogController;
+use App\Http\Controllers\DemoQrController;
 use App\Http\Controllers\MajorController;
 use App\Http\Controllers\SchoolClassController;
 use App\Http\Controllers\StudentController;
@@ -15,6 +17,9 @@ use Illuminate\Support\Facades\Route;
 // Terminal scanner (kiosk di LAN sekolah, tanpa login).
 Route::get('/terminal', [TerminalController::class, 'index'])->name('terminal');
 Route::post('/attendance/scan', [AttendanceScanController::class, 'store'])->name('attendance.scan');
+Route::get('/demo/qr-codes', [DemoQrController::class, 'index'])->name('demo.qr-codes');
+Route::get('/demo/qr-codes/custom', [DemoQrController::class, 'custom'])->name('demo.qr-codes.custom');
+Route::get('/demo/logs', [DemoLogController::class, 'index'])->name('demo.logs');
 
 // Auth.
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');

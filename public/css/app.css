@@ -440,6 +440,16 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
   padding: 18px 28px;
   border-bottom: 1px solid #d3d8de;
 }
+.terminal-demo-links {
+    display: flex;
+    gap: 14px;
+    margin-left: auto;
+    font-size: .9rem;
+}
+.terminal-demo-links a {
+    color: #0756b3;
+    text-decoration: none;
+}
 
 .terminal-top .school { font-size: 1.25rem; font-weight: 700; }
 .terminal-top .clock { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
