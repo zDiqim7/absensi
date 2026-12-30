@@ -462,6 +462,27 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 }
 .terminal-ready .sub-instruction { font-size: 1.375rem; color: #5c6570; }
 
+.camera-controls { margin-top: 24px; }
+.camera-controls button { min-height: 40px; padding: 8px 16px; cursor: pointer; }
+.camera-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  color: #5c6570;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.camera-status-dot { width: 10px; height: 10px; border-radius: 50%; background: #8a929c; }
+.camera-status[data-state="requesting"] .camera-status-dot { background: var(--yellow); }
+.camera-status[data-state="active"] .camera-status-dot { background: var(--accent); }
+.camera-status[data-state="error"] .camera-status-dot { background: var(--red); }
+#camera-message { min-height: 24px; margin: 10px 0 0; color: #5c6570; font-size: 1rem; }
+.camera-reader { display: block; width: min(100%, 420px); min-height: 280px; margin: 18px auto 0; }
+.camera-reader video { max-height: 280px; object-fit: cover; }
+.camera-reader #camera-reader__dashboard_section_csr button,
+.camera-reader #camera-reader__dashboard_section_swaplink { display: none !important; }
+
 .terminal-reading { text-align: center; font-size: 2rem; font-weight: 600; color: #5c6570; }
 
 .terminal-result { display: flex; gap: 36px; align-items: center; max-width: 1200px; width: 100%; justify-content: center; }
@@ -544,4 +565,15 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
   .sidebar { display: none; }
   .terminal-info .name { font-size: 2.2rem; }
   .terminal-photo { width: 220px; height: 260px; }
+}
+
+@media (max-width: 600px) {
+  .terminal-top { padding: 12px 16px; }
+  .terminal-top .school { font-size: 1rem; }
+  .terminal-top .clock { font-size: 1.15rem; }
+  .terminal-body { align-items: flex-start; overflow-y: auto; padding: 16px; }
+  .terminal-ready svg { width: 80px; height: 80px; }
+  .terminal-ready .instruction { font-size: 2rem; }
+  .terminal-ready .sub-instruction { font-size: 1rem; }
+  .camera-reader video { max-height: 220px; }
 }

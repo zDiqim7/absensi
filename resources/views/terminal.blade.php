@@ -17,8 +17,18 @@
     <div class="terminal-body">
         <div class="terminal-ready" id="state-ready">
             <x-icon name="scan"/>
-            <div class="instruction">TEMPELKAN KARTU</div>
-            <div class="sub-instruction">Tunjukkan QR kartu pelajar pada scanner</div>
+            <div class="instruction">PINDAI KARTU</div>
+            <div class="sub-instruction">Gunakan scanner USB atau kamera perangkat</div>
+            <div class="camera-controls">
+                <button type="button" class="btn btn-primary" id="camera-start">Aktifkan kamera</button>
+                <button type="button" class="btn btn-outline hidden" id="camera-stop">Matikan kamera</button>
+                <div class="camera-status" id="camera-status" data-state="idle" role="status" aria-live="polite">
+                    <span class="camera-status-dot" aria-hidden="true"></span>
+                    <span id="camera-status-text">Idle</span>
+                </div>
+                <p id="camera-message" role="status" aria-live="polite"></p>
+            </div>
+            <div id="camera-reader" class="camera-reader hidden"></div>
         </div>
 
         <div class="terminal-reading hidden" id="state-reading">
@@ -50,6 +60,7 @@
     .terminal-reading svg { width: 120px; height: 120px; color: #5c6570; }
 </style>
 
+<script src="{{ asset('js/vendor/html5-qrcode.min.js') }}" onerror="this.onerror=null;this.src='https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js';"></script>
 <script src="{{ asset('js/terminal.js') }}"></script>
 </body>
 </html>

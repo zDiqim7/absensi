@@ -18,11 +18,15 @@
 
 ## Assumption
 
-Reader beroperasi sebagai USB HID keyboard: hasil decode dikirim sebagai
-keystroke diakhiri Enter. Dari sudut pandang browser, terminal hanya perlu
-menangkap keystroke global.
+Scanner USB beroperasi sebagai HID keyboard: hasil decode dikirim sebagai
+keystroke diakhiri Enter. Terminal juga dapat memakai kamera browser untuk
+membaca QR kartu melalui `html5-qrcode`; kedua metode mengirim identifier yang
+sama ke endpoint scan.
 
-Asumsi ini harus diverifikasi dengan pengujian pada Windows.
+Kamera memerlukan izin pengguna dan secure context (HTTPS, atau localhost).
+Saat terminal dibuka dari HP melalui jaringan LAN, server harus diakses lewat
+HTTPS. Library kamera dimuat dari unpkg CDN, sehingga browser terminal perlu
+koneksi internet untuk mengambil script tersebut.
 
 ## Deployment
 
@@ -53,7 +57,7 @@ kembali sesi hari berjalan.
 
 1. Siswa menunjukkan QR pada kartu pelajar ke scanner.
 2. Scanner mengirim identifier sebagai keyboard input + Enter.
-3. Halaman terminal menangkap identifier (keydown listener global).
+3. Halaman terminal menangkap identifier dari HID keyboard atau kamera browser.
 4. Browser mengirim POST `/attendance/scan`.
 5. AttendanceService memvalidasi kartu dan sesi absensi.
 6. AttendanceService menentukan status tepat waktu/terlambat.

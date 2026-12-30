@@ -1,5 +1,7 @@
 # AGENTS.md
 
+baca folder agent/
+
 ## Project
 
 Sistem absensi sekolah berbasis kartu QR menggunakan Laravel fullstack.

@@ -8,7 +8,9 @@ use App\Models\Card;
 use App\Models\Device;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 class AttendanceService
 {
@@ -90,15 +92,48 @@ class AttendanceService
                     'device_id' => $device?->id,
                 ]);
             });
-        } catch (QueryException) {
-            // Unique (student_id, attendance_date) terlanggar oleh scan bersamaan.
+        } catch (QueryException $e) {
+            if (! $this->isAttendanceUniqueViolation($e)) {
+                $this->logDatabaseError('attendance_insert', $e, [
+                    'student_id' => $student->id,
+                    'attendance_date' => $now->toDateString(),
+                ]);
+
+                throw new RuntimeException('Attendance insert failed.', 0);
+            }
+
+            try {
+                $existing = AttendanceRecord::query()
+                    ->where('student_id', $student->id)
+                    ->where('attendance_date', $now->toDateString())
+                    ->first();
+            } catch (QueryException $requeryError) {
+                $this->logDatabaseError('attendance_conflict_requery', $requeryError, [
+                    'student_id' => $student->id,
+                    'attendance_date' => $now->toDateString(),
+                ]);
+
+                throw new RuntimeException('Attendance conflict could not be resolved.', 0);
+            }
+
+            if ($existing === null) {
+                Log::error('Attendance unique conflict could not be resolved because existing record was not found.', [
+                    'operation' => 'attendance_conflict_requery',
+                    'student_id' => $student->id,
+                    'attendance_date' => $now->toDateString(),
+                    'reason' => 'existing_record_not_found',
+                ]);
+
+                throw new RuntimeException('Attendance conflict could not be resolved.', 0);
+            }
+
             return [
                 'outcome' => 'duplicate',
                 'kind' => 'duplicate',
                 'title' => 'Absensi Duplikat',
-                'message' => 'Sudah tercatat pada hari ini.',
-                'status' => $status,
-                'scanned_at' => $now->format('H:i:s'),
+                'message' => sprintf('Sudah tercatat pukul %s.', $existing->scanned_at->format('H:i:s')),
+                'status' => $existing->status,
+                'scanned_at' => $existing->scanned_at->format('H:i:s'),
                 'student' => $this->studentPayload($student),
             ];
         }
@@ -161,5 +196,41 @@ class AttendanceService
             'scanned_at' => null,
             'student' => null,
         ];
+    }
+
+    private function isAttendanceUniqueViolation(QueryException $e): bool
+    {
+        $errorInfo = $e->errorInfo ?? [];
+        $sqlState = (string) ($errorInfo[0] ?? $e->getCode());
+        $driverCode = (int) ($errorInfo[1] ?? 0);
+        $message = strtolower($e->getMessage());
+
+        if ($sqlState === '23000' && $driverCode === 1062) {
+            return str_contains($message, 'attendance_records_student_id_attendance_date_unique');
+        }
+
+        if ($sqlState === '23000' && in_array($driverCode, [19, 2067], true)) {
+            return str_contains($message, 'unique constraint failed')
+                && str_contains($message, 'attendance_records.student_id')
+                && str_contains($message, 'attendance_records.attendance_date');
+        }
+
+        return false;
+    }
+
+    /**
+     * @param  array<string, mixed>  $context
+     */
+    private function logDatabaseError(string $operation, QueryException $e, array $context): void
+    {
+        $errorInfo = $e->errorInfo ?? [];
+
+        Log::error('Attendance database operation failed.', [
+            'operation' => $operation,
+            'exception_class' => $e::class,
+            'sqlstate' => (string) ($errorInfo[0] ?? $e->getCode()),
+            'driver_code' => (int) ($errorInfo[1] ?? 0),
+            ...$context,
+        ]);
     }
 }
