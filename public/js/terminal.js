@@ -17,6 +17,10 @@
   var resultStatus = document.getElementById('result-status');
   var resultTitle = document.getElementById('result-status-title');
   var resultMessage = document.getElementById('result-status-message');
+  var cameraStart = document.getElementById('camera-start');
+  var cameraStop = document.getElementById('camera-stop');
+  var cameraMessage = document.getElementById('camera-message');
+  var cameraReader = document.getElementById('camera-reader');
 
   var clock = document.getElementById('clock');
   var deviceId = document.documentElement.getAttribute('data-device-id');
@@ -26,6 +30,9 @@
   var idleTimer = null;
   var busy = false;
   var resetTimer = null;
+  var cameraScanner = null;
+  var cameraActive = false;
+  var cameraPaused = false;
   var IDLE_SUBMIT_MS = 400;
   var RESET_MS = 4000;
 
@@ -81,9 +88,10 @@
     }
   }
 
-  function submit(identifier) {
+  function submit(identifier, source) {
     busy = true;
     buffer = '';
+    if (source === 'camera') pauseCamera();
 
     fetch('/attendance/scan', {
       method: 'POST',
@@ -172,10 +180,75 @@
       busy = false;
       buffer = '';
       show(READY);
+      resumeCamera();
     }, RESET_MS);
+  }
+
+  function pauseCamera() {
+    if (cameraActive && !cameraPaused) {
+      cameraScanner.pause(true);
+      cameraPaused = true;
+    }
+  }
+
+  function resumeCamera() {
+    if (cameraActive && cameraPaused) {
+      cameraScanner.resume();
+      cameraPaused = false;
+    }
+  }
+
+  function startCamera() {
+    if (!window.Html5Qrcode) {
+      cameraMessage.textContent = 'Library pemindai kamera tidak dapat dimuat. Periksa koneksi internet.';
+      return;
+    }
+
+    cameraMessage.textContent = 'Meminta izin kamera...';
+    cameraStart.disabled = true;
+    cameraScanner = new Html5Qrcode('camera-reader');
+    cameraScanner.start(
+      { facingMode: 'environment' },
+      { fps: 10, qrbox: { width: 240, height: 240 }, aspectRatio: 1 },
+      function (decodedText) {
+        if (!busy) submit(decodedText, 'camera');
+      },
+      function () {}
+    ).then(function () {
+      cameraActive = true;
+      cameraPaused = false;
+      cameraReader.classList.remove('hidden');
+      cameraStart.classList.add('hidden');
+      cameraStop.classList.remove('hidden');
+      cameraMessage.textContent = 'Arahkan kamera ke QR pada kartu.';
+    }).catch(function () {
+      cameraScanner = null;
+      cameraStart.disabled = false;
+      cameraMessage.textContent = 'Kamera tidak tersedia atau izinnya ditolak. Izinkan akses kamera lalu coba lagi.';
+    });
+  }
+
+  function stopCamera() {
+    if (!cameraScanner || !cameraActive) return;
+
+    cameraScanner.stop().then(function () {
+      cameraScanner.clear();
+      cameraScanner = null;
+      cameraActive = false;
+      cameraPaused = false;
+      cameraReader.classList.add('hidden');
+      cameraStart.classList.remove('hidden');
+      cameraStart.disabled = false;
+      cameraStop.classList.add('hidden');
+      cameraMessage.textContent = 'Kamera dimatikan.';
+    }).catch(function () {
+      cameraMessage.textContent = 'Kamera tidak dapat dimatikan. Muat ulang halaman untuk melepas kamera.';
+    });
   }
 
   tickClock();
   setInterval(tickClock, 1000);
   document.addEventListener('keydown', onKey);
+  cameraStart.addEventListener('click', startCamera);
+  cameraStop.addEventListener('click', stopCamera);
 })();
