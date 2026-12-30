@@ -17,6 +17,6 @@ class AttendanceScanController extends Controller
 
         $result = $this->attendance->scan($request->validated('identifier'), $device);
 
-        return response()->json($result);
+        return response()->json($result, $result['kind'] === 'error' ? 422 : 200);
     }
 }
