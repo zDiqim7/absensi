@@ -44,7 +44,7 @@
                             <a class="btn-icon" href="{{ route('majors.edit', $major) }}" title="Edit">
                                 <x-icon name="pencil"/>
                             </a>
-                            <form method="POST" action="{{ route('majors.destroy', $major) }}" data-confirm="Hapus jurusan {{ $major->code }}?" style="display: inline;">
+                            <form method="POST" action="{{ route('majors.destroy', $major) }}" data-confirm="Hapus jurusan {{ $major->code }}? Jurusan yang masih memiliki kelas tidak dapat dihapus." style="display: inline;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn-icon danger" title="Hapus">

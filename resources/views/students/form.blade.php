@@ -136,7 +136,7 @@
 
     <div class="section-title"><h2>Hapus Siswa</h2></div>
     <p style="color: var(--muted);">Siswa dengan riwayat absensi tidak dapat dihapus; nonaktifkan saja.</p>
-    <form method="POST" action="{{ route('students.destroy', $student) }}" data-confirm="Hapus siswa ini beserta kartunya? Tindakan ini tidak dapat dibatalkan.">
+    <form method="POST" action="{{ route('students.destroy', $student) }}" data-confirm="Hapus siswa {{ $student->name }} beserta kartunya? Siswa dengan riwayat absensi tidak dapat dihapus.">
         @csrf
         @method('DELETE')
         <button type="submit" class="btn btn-danger">
