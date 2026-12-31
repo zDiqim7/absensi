@@ -51,6 +51,11 @@ h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.3; }
 h1 { font-size: 1.375rem; }
 h2 { font-size: 1.125rem; }
 
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 /* ---------- Layout admin ---------- */
 
 .shell { display: flex; min-height: 100vh; }
