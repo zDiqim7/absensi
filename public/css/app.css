@@ -575,6 +575,10 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .card-sheet .qr svg { display: block; }
 .card-sheet .student-name { font-size: 1.05rem; font-weight: 700; margin-top: 8px; }
 .card-sheet .student-meta { font-size: 0.85rem; color: #3d434b; }
+.card-sheet .card-identifier {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
 
 .no-print { margin-bottom: 24px; display: flex; gap: 8px; }
 

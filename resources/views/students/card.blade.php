@@ -21,6 +21,7 @@
                 </div>
                 <div class="student-name">{{ $student->name }}</div>
                 <div class="student-meta">{{ $student->student_number }} - {{ $student->schoolClass?->name }}</div>
+                <div class="student-meta card-identifier">{{ $card->card_identifier }}</div>
             </div>
         </div>
     </div>
