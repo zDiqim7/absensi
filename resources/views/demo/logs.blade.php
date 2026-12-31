@@ -31,7 +31,13 @@
                         <td>{{ $record->scanned_at->timezone('Asia/Jakarta')->format('H:i:s') }}</td>
                         <td>{{ $record->student?->name ?? '-' }}</td>
                         <td><code>{{ $record->card?->card_identifier ?? 'card_id: '.$record->card_id }}</code></td>
-                        <td>{{ $record->status }}</td>
+                        <td>
+                            @if ($record->status === \App\Models\AttendanceRecord::STATUS_LATE)
+                                <span class="badge badge-red">Terlambat</span>
+                            @else
+                                <span class="badge badge-green">Tepat Waktu</span>
+                            @endif
+                        </td>
                         <td>{{ $record->device?->name ?? '-' }}</td>
                     </tr>
                 @endforeach
