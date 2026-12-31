@@ -22,3 +22,15 @@ yarn-error.log
 note.md
 /.zcode
 /agent
+/.agent
+/.agents
+/.copilot
+/.claude
+/session-state
+**/session-state
+/.session-state
+/docs/AI_AGENT_HANDOFF.md
+/docs/audit/
+/docs/UI_AUDIT_REPORT.md
+/docs/RELEASE_NOTES.md
+/database/*.sqlite*
