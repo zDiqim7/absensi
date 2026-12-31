@@ -45,6 +45,32 @@
         </div>
     </aside>
     <main class="main">
+        <nav class="mobile-nav" aria-label="Navigasi utama">
+            <a href="{{ route('dashboard') }}" @class(['active' => request()->routeIs('dashboard')])>
+                <x-icon name="home"/> Ringkasan
+            </a>
+            <a href="{{ route('attendance.index') }}" @class(['active' => request()->routeIs('attendance.*') && ! request()->routeIs('attendance.scan')])>
+                <x-icon name="clipboard"/> Absensi
+            </a>
+            <a href="{{ route('students.index') }}" @class(['active' => request()->routeIs('students.*', 'cards.*')])>
+                <x-icon name="users"/> Siswa
+            </a>
+            <a href="{{ route('classes.index') }}" @class(['active' => request()->routeIs('classes.*')])>
+                <x-icon name="grid"/> Kelas
+            </a>
+            <a href="{{ route('majors.index') }}" @class(['active' => request()->routeIs('majors.*')])>
+                <x-icon name="layers"/> Jurusan
+            </a>
+            <a href="{{ route('terminal') }}" target="_blank" rel="noopener">
+                <x-icon name="scan"/> Terminal
+            </a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit">
+                    <x-icon name="logout"/> Keluar
+                </button>
+            </form>
+        </nav>
         <div class="content">
             @if (session('status'))
                 <div class="alert alert-success" data-autohide>

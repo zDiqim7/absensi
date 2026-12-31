@@ -105,6 +105,8 @@ h2 { font-size: 1.125rem; }
 
 .content { padding: 24px 28px 48px; max-width: 1200px; width: 100%; }
 
+.mobile-nav { display: none; }
+
 /* ---------- Page header & toolbar ---------- */
 
 .page-header {
@@ -573,6 +575,41 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 
 @media (max-width: 900px) {
   .sidebar { display: none; }
+  .mobile-nav {
+    display: flex;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    overflow-x: auto;
+    background: #fff;
+    border-bottom: 2px solid #0b0d10;
+  }
+  .mobile-nav a,
+  .mobile-nav button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+    padding: 0 12px;
+    border: 0;
+    border-right: 2px solid #0b0d10;
+    background: #fff;
+    color: #0b0d10;
+    font: inherit;
+    font-size: .875rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .mobile-nav a:hover,
+  .mobile-nav button:hover,
+  .mobile-nav a.active {
+    background: #d4e7fe;
+    text-decoration: none;
+  }
+  .mobile-nav svg { width: 18px; height: 18px; }
+  .mobile-nav form { display: flex; flex-shrink: 0; }
   .terminal-info .name { font-size: 2.2rem; }
   .terminal-photo { width: 220px; height: 260px; }
 }
