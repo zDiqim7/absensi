@@ -29,11 +29,12 @@
     <section class="quick-test">
         <h2>Quick Test QR</h2>
         <p>Payload bebas untuk menguji kartu tidak terdaftar atau invalid.</p>
-        <form action="{{ route('demo.qr-codes.custom') }}" method="get">
+        <form action="{{ route('demo.qr-codes.custom') }}" method="get" novalidate>
             <label for="quick-value">Payload QR</label>
-            <input id="quick-value" name="value" type="text" maxlength="100" required placeholder="TEST-INVALID-01">
+            <input id="quick-value" name="value" type="text" maxlength="100" required placeholder="TEST-INVALID-01" aria-describedby="quick-error">
             <button type="submit" class="btn btn-primary">Buat QR</button>
         </form>
+        <p id="quick-error" class="quick-error" role="alert" hidden></p>
     </section>
 
     <section class="qr-grid" id="qr-grid">

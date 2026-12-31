@@ -20,6 +20,7 @@
 .quick-test form { display: flex; align-items: end; gap: 12px; }
 .quick-test label { display: block; font-weight: 700; }
 .quick-test input { width: 360px; height: 40px; }
+.quick-error { color: #b02a37; font-weight: 700; margin: 8px 0 0; }
 .qr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .qr-item { border: 1px solid #c8cdd3; background: #fff; padding: 14px; }
 .qr-box { display: grid; place-items: center; background: #fff; border: 1px solid #111; padding: 24px; }

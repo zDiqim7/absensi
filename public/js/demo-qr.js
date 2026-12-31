@@ -6,6 +6,31 @@
     const modal = document.getElementById('qr-modal');
     const modalQr = document.getElementById('modal-qr');
     const copyStatus = document.getElementById('copy-status');
+    const quickForm = document.querySelector('.quick-test form');
+    const quickInput = document.getElementById('quick-value');
+    const quickError = document.getElementById('quick-error');
+
+    if (quickForm && quickInput && quickError) {
+        quickForm.addEventListener('submit', function (event) {
+            if (quickInput.value.trim().length === 0) {
+                event.preventDefault();
+                quickError.textContent = 'Payload QR tidak boleh hanya spasi.';
+                quickError.hidden = false;
+                quickInput.setAttribute('aria-invalid', 'true');
+                quickInput.focus();
+                return;
+            }
+            quickError.hidden = true;
+            quickInput.removeAttribute('aria-invalid');
+        });
+
+        quickInput.addEventListener('input', function () {
+            if (quickInput.value.trim().length > 0) {
+                quickError.hidden = true;
+                quickInput.removeAttribute('aria-invalid');
+            }
+        });
+    }
 
     if (search && grid) {
         search.addEventListener('input', function () {
