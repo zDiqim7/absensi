@@ -28,7 +28,7 @@
                 <button type="button" class="btn btn-outline hidden" id="camera-stop">Matikan kamera</button>
                 <div class="camera-status" id="camera-status" data-state="idle" role="status" aria-live="polite">
                     <span class="camera-status-dot" aria-hidden="true"></span>
-                    <span id="camera-status-text">Idle</span>
+                    <span id="camera-status-text">Siap</span>
                 </div>
                 <p id="camera-message" role="status" aria-live="polite"></p>
             </div>
