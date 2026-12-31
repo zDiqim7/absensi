@@ -65,6 +65,7 @@
             <p>Tidak ada kartu.</p>
         @endforelse
     </section>
+    <p id="qr-no-results" class="qr-no-results" role="status" hidden>Tidak ada QR yang cocok dengan pencarian.</p>
 </main>
 
 <dialog id="qr-modal" class="qr-modal">

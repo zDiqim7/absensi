@@ -6,6 +6,7 @@
     const modal = document.getElementById('qr-modal');
     const modalQr = document.getElementById('modal-qr');
     const copyStatus = document.getElementById('copy-status');
+    const noResults = document.getElementById('qr-no-results');
     const quickForm = document.querySelector('.quick-test form');
     const quickInput = document.getElementById('quick-value');
     const quickError = document.getElementById('quick-error');
@@ -35,9 +36,13 @@
     if (search && grid) {
         search.addEventListener('input', function () {
             const query = search.value.trim().toLowerCase();
+            let visibleCount = 0;
             grid.querySelectorAll('.qr-item').forEach(function (item) {
-                item.classList.toggle('hidden-item', !item.dataset.search.includes(query));
+                const visible = item.dataset.search.includes(query);
+                item.classList.toggle('hidden-item', !visible);
+                if (visible) visibleCount += 1;
             });
+            if (noResults) noResults.hidden = visibleCount > 0;
         });
     }
 

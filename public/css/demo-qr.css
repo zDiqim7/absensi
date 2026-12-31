@@ -22,6 +22,7 @@
 .quick-test input { width: 360px; height: 40px; }
 .quick-error { color: #b02a37; font-weight: 700; margin: 8px 0 0; }
 .qr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.qr-no-results { border: 2px solid #0b0d10; background: #d4e7fe; padding: 16px; font-weight: 700; }
 .qr-item { border: 1px solid #c8cdd3; background: #fff; padding: 14px; }
 .qr-box { display: grid; place-items: center; background: #fff; border: 1px solid #111; padding: 24px; }
 .qr-box svg { width: 240px; height: 240px; }
