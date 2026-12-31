@@ -21,12 +21,14 @@
         <p class="payload-label">Payload persis:</p>
         <code class="payload">{{ $value }}</code>
         <button type="button" class="btn btn-outline" data-focus-custom>Perbesar</button>
+        <button type="button" class="btn btn-outline" data-copy-custom="{{ $value }}">Copy payload</button>
     </section>
 </main>
 <dialog id="qr-modal" class="qr-modal">
     <button type="button" class="modal-close" data-close-modal aria-label="Tutup">Tutup</button>
     <div class="modal-qr" id="modal-qr">{!! $svg !!}</div>
 </dialog>
+<div id="copy-status" role="status" aria-live="polite"></div>
 <script src="{{ asset('js/demo-qr.js') }}"></script>
 </body>
 </html>

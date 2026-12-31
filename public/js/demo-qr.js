@@ -68,21 +68,26 @@
         if (copyButton) {
             copyIdentifier(copyButton.dataset.copy);
         }
+
+        const customCopyButton = event.target.closest('[data-copy-custom]');
+        if (customCopyButton) {
+            copyIdentifier(customCopyButton.dataset.copyCustom, 'Payload');
+        }
     });
 
-    function copyIdentifier(value) {
+    function copyIdentifier(value, label) {
         if (navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(value).then(function () {
-                announce('Identifier disalin.');
+                announce((label || 'Identifier') + ' disalin.');
             }).catch(function () {
-                fallbackCopy(value);
+                fallbackCopy(value, label);
             });
             return;
         }
-        fallbackCopy(value);
+        fallbackCopy(value, label);
     }
 
-    function fallbackCopy(value) {
+    function fallbackCopy(value, label) {
         const textarea = document.createElement('textarea');
         textarea.value = value;
         textarea.setAttribute('readonly', '');
@@ -92,7 +97,7 @@
         textarea.select();
         const copied = document.execCommand('copy');
         textarea.remove();
-        announce(copied ? 'Identifier disalin.' : 'Copy gagal. Pilih teks identifier secara manual.');
+        announce(copied ? (label || 'Identifier') + ' disalin.' : 'Copy gagal. Pilih teks secara manual.');
     }
 
     function announce(message) {
