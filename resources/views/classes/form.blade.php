@@ -30,6 +30,7 @@
         <div class="field">
             <label for="name">Nama Kelas</label>
             <input id="name" type="text" name="name" value="{{ old('name', $class->name) }}" required placeholder="cth: X TKJ 1">
+            <div class="hint">Max 50 karakter, unik. Contoh: X TKJ 1.</div>
             @error('name') <div class="error">{{ $message }}</div> @enderror
         </div>
 
