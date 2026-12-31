@@ -563,7 +563,7 @@ table.table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
 .card-sheet {
   width: 320px;
   border: 2px solid var(--text);
-  border-radius: 10px;
+  border-radius: 0;
   padding: 18px 20px;
   background: #fff;
   text-align: center;
