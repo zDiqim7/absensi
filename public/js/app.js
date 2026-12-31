@@ -15,7 +15,9 @@ document.addEventListener('click', function (e) {
   if (opener) {
     var modal = document.getElementById(opener.getAttribute('data-modal-open'));
     if (modal) {
+      modal._previousFocus = opener;
       modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
 
       modal.querySelectorAll('[data-fill]').forEach(function (target) {
         var source = opener.getAttribute('data-' + target.getAttribute('data-fill'));
@@ -27,11 +29,56 @@ document.addEventListener('click', function (e) {
           target.textContent = source;
         }
       });
+
+      var focusTarget = modal.querySelector('select, input, textarea, button:not([disabled])');
+      if (focusTarget) focusTarget.focus();
     }
   }
 
   var closer = e.target.closest('[data-modal-close]');
   if (closer) {
-    closer.closest('.modal-backdrop').classList.remove('open');
+    closeModal(closer.closest('.modal-backdrop'));
+  }
+
+  var backdrop = e.target.closest('.modal-backdrop');
+  if (backdrop && e.target === backdrop) {
+    closeModal(backdrop);
   }
 });
+
+document.addEventListener('keydown', function (e) {
+  var modal = document.querySelector('.modal-backdrop.open');
+  if (!modal) return;
+
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeModal(modal);
+    return;
+  }
+
+  if (e.key !== 'Tab') return;
+
+  var focusable = Array.from(modal.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(function (el) {
+    return el.offsetParent !== null;
+  });
+  if (focusable.length === 0) return;
+
+  var first = focusable[0];
+  var last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+});
+
+function closeModal(modal) {
+  if (!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  if (modal._previousFocus) modal._previousFocus.focus();
+}

@@ -164,9 +164,9 @@
 @endif
 
 @if (auth()->user()->role === 'admin')
-    <div class="modal-backdrop" id="modal-correction">
-        <div class="modal">
-            <h2>Koreksi Absensi</h2>
+    <div class="modal-backdrop" id="modal-correction" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="correction-title">
+            <h2 id="correction-title">Koreksi Absensi</h2>
             <p class="modal-sub">Siswa: <strong data-fill="name"></strong></p>
 
             <form method="POST" action="#" data-fill="action">
