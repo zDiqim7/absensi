@@ -62,7 +62,7 @@
     .qr-grid { grid-template-columns: 1fr; }
 }
 @media print {
-    .demo-header nav, .demo-controls, .quick-test, .qr-actions, .modal-close { display: none !important; }
+    .demo-header nav, .demo-controls, .quick-test, .qr-actions, .modal-close, .custom-print { display: none !important; }
     .demo-header { border: 0; padding: 0 0 12px; }
     .demo-main { max-width: none; padding: 0; }
     .qr-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }

@@ -22,6 +22,7 @@
         <code class="payload">{{ $value }}</code>
         <button type="button" class="btn btn-outline" data-focus-custom>Perbesar</button>
         <button type="button" class="btn btn-outline" data-copy-custom="{{ $value }}">Copy payload</button>
+        <button type="button" class="btn btn-outline custom-print" data-print-custom onclick="window.print()">Print</button>
     </section>
 </main>
 <dialog id="qr-modal" class="qr-modal">
