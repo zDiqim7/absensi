@@ -47,6 +47,7 @@
     <div class="field">
         <label for="photo">Foto Siswa</label>
         <input id="photo" type="file" name="photo" accept="image/*">
+        <img id="photo-preview" class="photo-preview hidden" alt="Preview foto siswa">
         @if ($student->photo_path)
             <div class="hint">
                 Foto saat ini:

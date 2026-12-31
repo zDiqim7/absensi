@@ -223,6 +223,14 @@ code {
 .field .hint { color: var(--muted); font-size: 0.8125rem; margin-top: 4px; }
 .field .error { color: var(--red); font-size: 0.8125rem; margin-top: 4px; }
 
+.photo-preview {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border: 2px solid #0b0d10;
+  margin-top: 8px;
+}
+
 .checkbox-field {
   display: flex;
   align-items: center;

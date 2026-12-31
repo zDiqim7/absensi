@@ -10,6 +10,28 @@ document.querySelectorAll('.alert[data-autohide]').forEach(function (el) {
   setTimeout(function () { el.remove(); }, 5000);
 });
 
+var photoInput = document.getElementById('photo');
+var photoPreview = document.getElementById('photo-preview');
+var photoObjectUrl = null;
+
+if (photoInput && photoPreview) {
+  photoInput.addEventListener('change', function () {
+    var file = photoInput.files && photoInput.files[0];
+    if (photoObjectUrl) {
+      URL.revokeObjectURL(photoObjectUrl);
+      photoObjectUrl = null;
+    }
+    if (!file || !file.type.startsWith('image/')) {
+      photoPreview.classList.add('hidden');
+      photoPreview.removeAttribute('src');
+      return;
+    }
+    photoObjectUrl = URL.createObjectURL(file);
+    photoPreview.src = photoObjectUrl;
+    photoPreview.classList.remove('hidden');
+  });
+}
+
 document.addEventListener('click', function (e) {
   var opener = e.target.closest('[data-modal-open]');
   if (opener) {
