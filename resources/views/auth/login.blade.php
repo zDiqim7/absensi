@@ -13,13 +13,13 @@
 
             <div class="field">
                 <label for="email">Email</label>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus>
+                <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus autocomplete="email">
                 @error('email') <div class="error">{{ $message }}</div> @enderror
             </div>
 
             <div class="field">
                 <label for="password">Password</label>
-                <input id="password" type="password" name="password" required>
+                <input id="password" type="password" name="password" required autocomplete="current-password">
                 @error('password') <div class="error">{{ $message }}</div> @enderror
             </div>
 
