@@ -17,7 +17,10 @@
 </header>
 <main class="demo-main">
     @if ($records->isEmpty())
-        <p>Belum ada attendance_records untuk hari ini.</p>
+        <div class="log-empty">
+            <strong>Belum ada attendance_records untuk hari ini.</strong>
+            <p>Buka <a href="{{ route('terminal') }}">terminal</a> atau <a href="{{ route('demo.qr-codes') }}">demo QR</a> untuk melakukan scan.</p>
+        </div>
     @else
         <div class="log-table-wrap">
             <table class="log-table">
