@@ -11,10 +11,12 @@
 <div class="terminal">
     <div class="terminal-top">
         <div class="school">Terminal Absensi{{ $device ? ' - ' . $device->name : '' }}</div>
-        <nav class="terminal-demo-links" aria-label="Demo">
-            <a href="{{ route('demo.qr-codes') }}">Demo QR</a>
-            <a href="{{ route('demo.logs') }}">Log hari ini</a>
-        </nav>
+        @if (app()->environment('local'))
+            <nav class="terminal-demo-links" aria-label="Demo">
+                <a href="{{ route('demo.qr-codes') }}">Demo QR</a>
+                <a href="{{ route('demo.logs') }}">Log hari ini</a>
+            </nav>
+        @endif
         <div class="clock" id="clock">--:--:--</div>
     </div>
 
