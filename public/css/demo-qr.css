@@ -29,7 +29,7 @@
 .qr-details code, .payload { overflow-wrap: anywhere; }
 .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
 .badge-active, .badge-inactive { padding: 3px 7px; border: 1px solid #111; font-size: .85rem; }
-.badge-active { background: #e7f4ea; color: #145b2b; }
+.badge-active { background: #d4e7fe; color: #0b0d10; border-color: #0b0d10; }
 .badge-inactive { background: #eee; color: #333; }
 .qr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .qr-modal { width: min(760px, 92vw); border: 1px solid #111; padding: 28px; background: #fff; }

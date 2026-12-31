@@ -74,7 +74,7 @@
                         <td>{{ $student->schoolClass?->major?->name }}</td>
                         <td>
                             @if ($student->activeCard)
-                                <span class="badge badge-green"><x-icon name="check"/> Aktif</span>
+                                <span class="badge badge-gray"><x-icon name="check"/> Aktif</span>
                             @else
                                 <span class="badge badge-gray"><x-icon name="x"/> Belum ada</span>
                             @endif
