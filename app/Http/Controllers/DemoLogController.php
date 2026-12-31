@@ -14,7 +14,7 @@ class DemoLogController extends Controller
             ->whereDate('attendance_date', $today)
             ->with(['student', 'card', 'device'])
             ->orderByDesc('scanned_at')
-            ->get();
+            ->paginate(20);
 
         return view('demo.logs', [
             'today' => $today,

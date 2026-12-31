@@ -44,6 +44,7 @@
                 </tbody>
             </table>
         </div>
+        @include('partials.pagination', ['paginator' => $records])
     @endif
 </main>
 </body>
